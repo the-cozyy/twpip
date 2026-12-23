@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>twitch pip</title>
+  </head>
+    <body>
+        <div id="twitch-embed"></div>
+        <input type="text" id="channel" placeholder="enter channel name" />
+        <button id="loadbtn">load video</button>
+
+        <script src="https://embed.twitch.tv/embed/v1.js"></script>
+
+        <script type="text/javascript">
+        channelInput = document.querySelector("#channel");
+        loadbtn = document.querySelector("#loadbtn");
+
+        let channelName = null;
+
+        loadbtn.addEventListener('click', () => {
+            channelName = channelInput.value;
+            channelInput.hidden = true;
+            loadbtn.hidden = true;
+        });
+
+        loadbtn.addEventListener('click', async () => {
+            new Twitch.Embed("twitch-embed", {
+                width: 426,
+                height: 240,
+                channel: channelName,
+                layout: "video",
+                autoplay: false
+            });
+
+            const player = document.querySelector("#twitch-embed");
+
+            const pipWindow = await documentPictureInPicture.requestWindow({
+                width: 426,
+                height: 240,
+            });
+
+            pipWindow.document.body.append(player);
+
+            pipWindow.document.body.style.margin = "0px";
+            pipWindow.document.body.style.overflow = "hidden";
+
+            pipWindow.addEventListener('pagehide', () => {
+                window.location.reload();
+            });
+        });
+
+    </script>
+    </body>
+</html>
